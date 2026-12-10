@@ -1,7 +1,7 @@
 {
   "name": "solar-capacity-forecasts-vs-actual",
   "title": "Solar PV capacity: IEA 2010 scenarios and later reported totals",
-  "description": "World solar PV capacity reached about 2,380 GW in 2025, against about 200 GW in the IEA's 2010 New Policies Scenario. Includes all three 2010 scenarios and IRENA reported capacity for 2016\u20132025.",
+  "description": "World solar PV capacity reached about 2,380 GW in 2025, against about 200 GW in the IEA's 2010 New Policies Scenario. Includes all three 2010 scenarios and IRENA reported capacity for 2016–2025.",
   "version": "1.0.0",
   "status": "structured",
   "licenses": [
@@ -123,55 +123,12 @@
   "views": [
     {
       "name": "reported-world-pv",
-      "title": "World solar PV capacity rose to about 2,380 GW in 2025",
+      "title": "Solar capacity in 2025 was twelve times what the IEA's 2010 scenario expected",
       "specType": "vega-lite",
       "spec": {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "width": "container",
         "height": 280,
-        "transform": [
-          {
-            "filter": "datum.region === 'World'"
-          }
-        ],
-        "mark": {
-          "type": "line",
-          "color": "#111827",
-          "point": {
-            "filled": true,
-            "fill": "#111827",
-            "size": 28
-          }
-        },
-        "encoding": {
-          "x": {
-            "field": "year",
-            "type": "quantitative",
-            "scale": {
-              "zero": false
-            },
-            "axis": {
-              "title": null,
-              "format": "d",
-              "tickMinStep": 1,
-              "tickCount": 5,
-              "labelOverlap": true
-            }
-          },
-          "y": {
-            "field": "capacity_gw",
-            "type": "quantitative",
-            "scale": {
-              "domain": [
-                0,
-                2500
-              ]
-            },
-            "axis": {
-              "title": "GW"
-            }
-          }
-        },
         "config": {
           "view": {
             "stroke": null
@@ -183,9 +140,158 @@
             "titleColor": "#555555",
             "gridColor": "#e5e5e5"
           }
-        }
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.region === 'World'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "color": "#1d4ed8",
+              "point": {
+                "filled": true,
+                "fill": "#1d4ed8",
+                "size": 28
+              },
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    2016,
+                    2025.5
+                  ]
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickMinStep": 1,
+                  "tickCount": 5,
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "capacity_gw",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    2500
+                  ]
+                },
+                "axis": {
+                  "title": "World solar PV capacity, GW"
+                }
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2016,
+                  "y": 197
+                },
+                {
+                  "x": 2025.5,
+                  "y": 197
+                }
+              ]
+            },
+            "mark": {
+              "type": "line",
+              "strokeDash": [
+                6,
+                4
+              ],
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2016.1,
+                  "y": 197,
+                  "t": "IEA 2010 main scenario for 2025: about 200 GW"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dy": -9,
+              "fontSize": 13,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2025,
+                  "y": 2383,
+                  "t": "2,380 GW"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -10,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#1d4ed8"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
       },
-      "resourceName": "actual-capacity"
+      "resourceName": "actual-capacity",
+      "resources": [
+        "actual-capacity"
+      ]
     }
   ]
 }
