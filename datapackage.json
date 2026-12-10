@@ -1,0 +1,168 @@
+{
+  "name": "solar-capacity-forecasts-vs-actual",
+  "title": "Solar PV capacity: IEA 2010 scenarios and later reported totals",
+  "description": "World solar PV capacity in three IEA policy scenarios published in 2010, alongside IRENA reported capacity for 2016\u20132025. Scenario assumptions and capacity reporting bases differ.",
+  "version": "1.0.0",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "CC BY 4.0 for the original compilation; source rights retained",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "IEA World Energy Outlook 2010",
+      "path": "https://iea.blob.core.windows.net/assets/1b090169-1c58-4f5d-9451-ee838f6f00e5/weo2010.pdf"
+    },
+    {
+      "title": "IRENA Renewable capacity statistics 2026",
+      "path": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_Capacity_Statistics_2026.pdf"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "resources": {
+        "actual-capacity": {
+          "minRows": 30,
+          "key": [
+            "year",
+            "region"
+          ],
+          "dateField": "year"
+        },
+        "scenarios": {
+          "minRows": 12,
+          "key": [
+            "publication_year",
+            "scenario",
+            "year"
+          ],
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "actual-capacity",
+      "path": "data/actual-capacity.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year"
+          },
+          {
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "name": "capacity_mw",
+            "type": "integer"
+          },
+          {
+            "name": "capacity_gw",
+            "type": "number"
+          },
+          {
+            "name": "source_flag",
+            "type": "string",
+            "description": "u = unofficial source in IRENA; derived = World minus China; blank = aggregate unflagged."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "region"
+        ]
+      }
+    },
+    {
+      "name": "scenarios",
+      "path": "data/scenarios.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "publication_year",
+            "type": "year"
+          },
+          {
+            "name": "scenario",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "year"
+          },
+          {
+            "name": "capacity_gw",
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "printed_page",
+            "type": "integer"
+          }
+        ],
+        "primaryKey": [
+          "publication_year",
+          "scenario",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "reported-world-pv",
+      "title": "World solar PV capacity rose to about 2,380 GW in 2025",
+      "specType": "plot",
+      "spec": {
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "capacity_gw",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "region",
+                "eq": "World"
+              }
+            ]
+          },
+          {
+            "type": "dot",
+            "x": "year",
+            "y": "capacity_gw",
+            "fill": "#111827",
+            "r": 3,
+            "filter": [
+              {
+                "field": "region",
+                "eq": "World"
+              }
+            ]
+          }
+        ],
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "label": "GW",
+          "zero": true
+        }
+      },
+      "resourceName": "actual-capacity"
+    }
+  ]
+}

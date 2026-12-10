@@ -1,0 +1,4 @@
+IRENA Renewable capacity statistics 2026; printed pp25–26 (PDF pp37–38)
+Solar photovoltaic; capacity in MW; years 2016,2017,2018,2019,2020,2021,2022,2023,2024,2025
+World           293 159      386 711      481 485       583 393         714 728        859 674        1 051 471     1 415 161     1 872 813       2 383 162
+China                77 788 u    130 801 u    175 016 u    204 575 u     253 414 u       306 403 u     392 462 u     609 351 u       886 120 u       1 200 359 u

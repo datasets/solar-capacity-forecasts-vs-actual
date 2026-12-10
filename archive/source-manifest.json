@@ -1,0 +1,18 @@
+[
+  {
+    "name": "IEA World Energy Outlook 2010",
+    "url": "https://iea.blob.core.windows.net/assets/1b090169-1c58-4f5d-9451-ee838f6f00e5/weo2010.pdf",
+    "file": "weo2010.pdf",
+    "pages": "Printed 620\u2013621; PDF 622\u2013623",
+    "retrieved": "2026-12-10",
+    "sha256": "5ac633e0dac2ad4346dd8a4a9466c937dca44ca74a0b0b320b55218c10c44cbb"
+  },
+  {
+    "name": "IRENA Renewable capacity statistics 2026",
+    "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_Capacity_Statistics_2026.pdf",
+    "file": "irena-capacity-2026.pdf",
+    "pages": "Printed 25\u201326; PDF 37\u201338; PDF 2 terms, PDF 7 methodology",
+    "retrieved": "2026-12-10",
+    "sha256": "fc580bd4f4ee39ef20de6b1ce3926005a4e3e3b8e2c92fd6a16d175a52515921"
+  }
+]
