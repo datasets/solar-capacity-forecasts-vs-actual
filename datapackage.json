@@ -155,11 +155,22 @@
         ],
         "x": {
           "label": null,
-          "tickFormat": "d"
+          "tickFormat": "d",
+          "ticks": [
+            2016,
+            2018,
+            2020,
+            2022,
+            2024
+          ]
         },
         "y": {
           "label": "GW",
-          "zero": true
+          "zero": true,
+          "domain": [
+            0,
+            2500
+          ]
         }
       },
       "resourceName": "actual-capacity"
