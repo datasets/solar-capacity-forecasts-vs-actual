@@ -1,7 +1,7 @@
 {
   "name": "solar-capacity-forecasts-vs-actual",
   "title": "Solar PV capacity: IEA 2010 scenarios and later reported totals",
-  "description": "World solar PV capacity in three IEA policy scenarios published in 2010, alongside IRENA reported capacity for 2016\u20132025. Scenario assumptions and capacity reporting bases differ.",
+  "description": "World solar PV capacity reached about 2,380 GW in 2025, against about 200 GW in the IEA's 2010 New Policies Scenario. Includes all three 2010 scenarios and IRENA reported capacity for 2016\u20132025.",
   "version": "1.0.0",
   "status": "structured",
   "licenses": [
