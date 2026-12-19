@@ -150,12 +150,7 @@
             ],
             "mark": {
               "type": "line",
-              "color": "#1d4ed8",
-              "point": {
-                "filled": true,
-                "fill": "#1d4ed8",
-                "size": 28
-              },
+              "color": "#111827",
               "strokeWidth": 2.5
             },
             "encoding": {
@@ -270,7 +265,7 @@
               "dx": -10,
               "fontSize": 13,
               "fontWeight": "bold",
-              "color": "#1d4ed8"
+              "color": "#111827"
             },
             "encoding": {
               "x": {
